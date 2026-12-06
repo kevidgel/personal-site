@@ -1,21 +1,41 @@
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-        {{ if .IsHome }} {{ .Site.Title }} {{ else }} {{ .Title }} | {{
-        .Site.Title }} {{ end }}
-    </title>
-    {{ $styles := resources.Get "/css/style.css" }} {{ $styles = $styles |
-    resources.PostCSS (dict "inlineImports" true) }} {{ if hugo.IsProduction }}
-    {{ $styles = $styles | minify | fingerprint | resources.PostProcess }} {{
-    end }}
-    <link href="{{ $styles.RelPermalink }}" rel="stylesheet" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{ with .Site.Params.description -}}
+    <meta name="description" content="{{ . }}">
+    {{ end }}
+    {{ printf `<link rel="shortcut icon" href="%s">` ("favicon.ico" | absURL) | safeHTML }}
+    {{ with .OutputFormats.Get "rss" -}}
+        {{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+    {{ end -}}
 
-    {{ $js := resources.Get "/js/link-aes.js" }}
-    {{ $opts := dict "targetPath" "/js/main.min.js" "minify" true }}
+    {{ $resources := slice -}}
+    {{ $resources = $resources | append (resources.Get "css/main.css") -}}
+    {{ $resources = $resources | append (resources.Get "css/min770px.css") -}}
+    {{ $dark := .Site.Params.dark | default "auto" -}}
+    {{ if not (eq $dark "off") -}}
+        {{ $resources = $resources | append (resources.Get "css/dark.css" | resources.ExecuteAsTemplate "dark.css" .) -}}
+    {{ end -}}
+    {{ if .Site.Params.highlight -}}
+        {{ $resources = $resources | append (resources.Get "css/syntax.css") -}}
+    {{ end -}}
+    {{ $resources = $resources | append (resources.Get "css/custom.css") -}}
+    {{ $css := $resources | resources.Concat "css/style.css" | minify | fingerprint }}
+    {{ printf `<link rel="stylesheet" href="%s" integrity="%s">` $css.RelPermalink $css.Data.Integrity | safeHTML }}
 
+    <link rel="canonical" href="{{ .Permalink }}" />
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} &ndash; {{ .Site.Title }}{{ end }}</title>
+
+    <!-- OG meta properties -->
+    <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} &ndash; {{ .Site.Title }}{{ end }}" />
+    <meta property="og:url" content="{{ .Permalink }}" />
+    <meta property="og:description" content="{{ .Params.description | default .Site.Params.description }}" />
+    {{ with .Site.LanguageCode }}<meta property="og:locale" content="{{ . }}" />{{ end }}
+
+    <!-- AES Email Decryption -->
+    {{ $js := resources.Get "js/link-aes.js" }}
     {{ if hugo.IsProduction }}
-        {{ $js = $js | js.Build $opts | fingerprint }}
+        {{ $js = $js | js.Build (dict "targetPath" "js/main.min.js" "minify" true) | fingerprint }}
         <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
     {{ else }}
         {{ $js = $js | js.Build }}

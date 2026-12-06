@@ -1,6 +1,6 @@
 ---
-title: Spring 2024 Course Reviews
-topics: ["review"]
+title: Spring 2024 course reviews
+categories: ["review"]
 date: 2024-05-14
 ---
 

@@ -1,15 +1,27 @@
-baseURL = 'http://example.org/'
+baseURL = 'https://www.stevenlee.nyc/'
 languageCode = 'en-us'
 title = 'Steven Lee'
-
-[build]
-writeStats = true
-
-[build.buildStats]
-enable = true
+theme = 'etch'
 
 [params]
-hero = '/images/profile.jpg'
+description = 'Steven Lee - Software Engineer'
+copyright = '© 2026 Steven Lee'
+dark = 'off'
+highlight = false
+mainSections = ['posts']
+
+[[params.socialLinks]]
+title = 'GitHub'
+url = 'https://github.com/kevidgel'
+
+[[params.socialLinks]]
+title = 'LinkedIn'
+url = 'https://linkedin.com/in/stevenl4'
+
+[[params.socialLinks]]
+title = 'Email'
+url = 'P7zm-P8ROSwlaJJJNg80iuzlPpV2YgXEGZ_cGPH75STSzg'
+class = 'email'
 
 [menu]
 [[menu.main]]
@@ -19,10 +31,13 @@ weight = 1
 
 [[menu.main]]
 name = "posts"
-url = "/posts"
+url = "/posts/"
 weight = 2
 
 [markup]
+[markup.goldmark.renderer]
+unsafe = true
+
 [markup.highlight]
 anchorLineNos = false
 codeFences = true

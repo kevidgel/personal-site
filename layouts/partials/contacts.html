@@ -1,0 +1,5 @@
+{{ with .Site.Params.socialLinks }}
+<p class="contacts">
+    {{ range $i, $item := . }}{{ if $i }} &middot; {{ end }}[<a href="{{ $item.url }}" {{ with $item.class }}class="{{ . }}" rel="nofollow noindex"{{ else }}rel="me"{{ end }} title="{{ $item.title }}">{{ $item.title | lower }}</a>]{{ end }}
+</p>
+{{ end }}

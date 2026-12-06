@@ -1,6 +1,6 @@
 ---
-title: Spring 2023 Course Reviews
-topics: ["review"]
+title: Spring 2023 course reviews
+categories: ["review"]
 date: 2023-05-04
 ---
 

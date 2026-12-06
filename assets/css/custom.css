@@ -1,0 +1,9 @@
+/* Keep etch's default footer, but match the page's text color */
+footer#footer {
+    color: #313a3d;
+}
+
+/* "Posts" heading on the homepage links to the posts page, styled like the site title */
+main#content a.section-link {
+    color: inherit;
+}
