@@ -5,7 +5,6 @@ theme = 'etch'
 
 [params]
 description = 'Steven Lee - Software Engineer'
-copyright = '© 2026 Steven Lee'
 dark = 'off'
 highlight = false
 mainSections = ['posts']
@@ -22,6 +21,11 @@ url = 'https://linkedin.com/in/stevenl4'
 title = 'Email'
 url = 'P7zm-P8ROSwlaJJJNg80iuzlPpV2YgXEGZ_cGPH75STSzg'
 class = 'email'
+
+[[params.socialLinks]]
+title = 'Buy me a coffee'
+url = 'https://buy.stripe.com/eVq00i5Ut8WN1C48OKe3e00'
+class = 'coffee'
 
 [menu]
 [[menu.main]]

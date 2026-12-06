@@ -1,9 +1,22 @@
-/* Keep etch's default footer, but match the page's text color */
-footer#footer {
-    color: #313a3d;
-}
-
 /* "Posts" heading on the homepage links to the posts page, styled like the site title */
 main#content a.section-link {
     color: inherit;
+}
+
+/* "coffee" contact link: flowing blue-purple gradient */
+main#content a.coffee {
+    background: linear-gradient(90deg, #2563eb, #7c3aed, #c026d3, #7c3aed, #2563eb);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: coffee-flow 3s linear infinite;
+}
+
+@keyframes coffee-flow {
+    to { background-position: -200% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main#content a.coffee { animation: none; }
 }
